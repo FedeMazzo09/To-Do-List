@@ -19,6 +19,10 @@
     width: 60%;
     padding: 5px;
 }
+.todo-item.completed input[type="text"] {
+    color: #888;
+    text-decoration: line-through;
+}
 .todo-item button {
     margin-left: 10px;
 } 

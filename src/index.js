@@ -34,6 +34,20 @@ app.put("/todos/:id", async (c) => {
   return c.json({ message: "Task aggiornato" });
 });
 
+app.patch("/todos/:id/completed", async (c) => {
+  const id = c.req.param("id");
+  const body = await c.req.json();
+  if (typeof body.completed !== "boolean") {
+    return c.json({ error: "Lo stato del task non è valido" }, 400);
+  }
+
+  await c.env.DB
+    .prepare("UPDATE todos SET completed = ? WHERE id = ?")
+    .bind(body.completed ? 1 : 0, id)
+    .run();
+  return c.json({ message: "Stato del task aggiornato" });
+});
+
 // 4. DELETE: elimina un task
 app.delete("/todos/:id", async (c) => {
   const id = c.req.param("id");

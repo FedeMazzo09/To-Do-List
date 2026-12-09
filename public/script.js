@@ -12,9 +12,10 @@ async function fetchTodos() {
     todoList.innerHTML = "";
     todos.forEach((todo) => {
       const li = document.createElement("li");
-      li.className = "todo-item";
+      li.className = todo.completed ? "todo-item completed" : "todo-item";
       li.dataset.id = todo.id;
       li.innerHTML = `
+            <input type="checkbox" ${todo.completed ? "checked" : ""} onchange="toggleTodo(${todo.id}, this.checked)">
             <input type="text" value="${todo.task}" disabled>
             <span>${todo.created_at}</span>
             <button onclick="editTodo(${todo.id})">Edit</button>
@@ -25,6 +26,25 @@ async function fetchTodos() {
     });
   } catch (error) {
     console.error("error fetching todo response", error);
+  }
+}
+
+async function toggleTodo(id, completed) {
+  try {
+    const response = await fetch(`/todos/${id}/completed`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ completed }),
+    });
+    if (!response.ok) {
+      throw new Error("failed to update todo status");
+    }
+    fetchTodos();
+  } catch (error) {
+    console.error("error updating todo status", error);
+    fetchTodos();
   }
 }
 
@@ -47,7 +67,7 @@ async function addTodo(task) {
 // Edit an todo
 async function editTodo(id) {
   const li = document.querySelector(`[data-id='${id}']`);
-  const input = li.querySelector('input');
+  const input = li.querySelector('input[type="text"]');
   input.disabled = false;
   input.focus();
   li.querySelector('button').textContent = 'Save';
