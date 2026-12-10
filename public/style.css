@@ -2,7 +2,7 @@ body {
     font-family: Arial, sans-serif;
 }
 .todo-container {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 50px auto;
     text-align: center;
 }
@@ -33,23 +33,25 @@ body {
     font-size: 16px;
 }
 .todo-list {
+    width: 100%;
     list-style-type: none;
     padding: 0;
-    align-items: center;
 }
 .todo-item {
+    width: 100%;
+    margin: 0 auto 10px;
     display: grid;
-    grid-template-columns: 40px 2fr 1.5fr 1fr 1fr auto auto;
+    grid-template-columns: 40px minmax(180px, 2fr) minmax(150px, 1.5fr) minmax(120px, 1fr) minmax(120px, 1fr) 80px 80px;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    margin-bottom: 10px;
 }
 .todo-item input[type="text"] {
     width: 100%;
+    min-width: 0;
     padding: 5px;
     font-size: 16px;
     box-sizing: border-box;
-    width: 700px;
 }
 .todo-item.completed input[type="text"] {
     color: #888;
@@ -58,6 +60,7 @@ body {
 .todo-item input[type="checkbox"] {
     width: 30px;
     height: 30px;
+    justify-self: center;
 }
 .todo-item button {
     width: 80px;
@@ -69,16 +72,32 @@ body {
     align-self: center;
 }
 .category-select {
+    width: 100%;
     max-width: 180px;
     padding: 6px;
+    justify-self: center;
+}
+.todo-item span {
+    white-space: nowrap;
+}
+@media (max-width: 1000px) {
+    .todo-container {
+        max-width: 95%;
+    }
+    .todo-item {
+        grid-template-columns: 40px minmax(180px, 2fr) minmax(150px, 1.5fr);
+        justify-items: center;
+    }
 }
 @media (max-width: 800px) {
     #todoForm,
+    .todo-filter,
     .todo-item {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
     }
     .todo-item input[type="text"] {
-        width: calc(100% - 50px);
+        width: 100%;
     }
 }
