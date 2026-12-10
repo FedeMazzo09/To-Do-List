@@ -23,8 +23,9 @@
     color: #888;
     text-decoration: line-through;
 }
-.todo-item.completed input[type="checkbox"] {
-    size: 20px;
+.todo-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
     margin-right: 10px;
 }
 .todo-item button {
