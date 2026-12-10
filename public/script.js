@@ -1,6 +1,7 @@
 const todoForm = document.getElementById("todoForm");
 const todoInput = document.getElementById("todoInput");
 const todoCategory = document.getElementById("todoCategory");
+const categoryFilter = document.getElementById("categoryFilter");
 const todoList = document.getElementById("todoList");
 
 const categories = [
@@ -20,7 +21,13 @@ async function fetchTodos() {
     }
     const todos = await response.json();
     todoList.innerHTML = "";
-    todos.forEach((todo) => {
+    const selectedCategory = categoryFilter.value;
+    const filteredTodos =
+      selectedCategory === "Tutte"
+        ? todos
+        : todos.filter((todo) => todo.category === selectedCategory);
+
+    filteredTodos.forEach((todo) => {
       const li = document.createElement("li");
       li.className = todo.completed ? "todo-item completed" : "todo-item";
       li.dataset.id = todo.id;
@@ -123,4 +130,6 @@ todoForm.addEventListener("submit", function (event) {
   addTodo(task, todoCategory.value);
   todoInput.value = "";
 });
+
+categoryFilter.addEventListener("change", fetchTodos);
 fetchTodos();

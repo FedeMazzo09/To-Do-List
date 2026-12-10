@@ -17,6 +17,17 @@ body {
     padding: 8px;
     font-size: 16px;
 }
+.todo-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+#categoryFilter {
+    padding: 8px;
+    font-size: 16px;
+}
 .todo-list {
     list-style-type: none;
     padding: 0;

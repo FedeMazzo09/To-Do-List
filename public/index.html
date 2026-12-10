@@ -21,6 +21,18 @@
             </select>
             <button type="submit">Add</button>
         </form>
+        <div class="todo-filter">
+            <label for="categoryFilter">Filtra per categoria:</label>
+            <select id="categoryFilter" aria-label="Filtra todo per categoria">
+                <option value="Tutte">Tutte le categorie</option>
+                <option value="Lavoro / Studio">Lavoro / Studio</option>
+                <option value="Casa / Commissioni">Casa / Commissioni</option>
+                <option value="Finanze / Burocrazia">Finanze / Burocrazia</option>
+                <option value="Salute / Benessere">Salute / Benessere</option>
+                <option value="Personale / Tempo libero">Personale / Tempo libero</option>
+                <option value="In attesa">In attesa</option>
+            </select>
+        </div>
         <ul id="todoList" class="todo-list"></ul>
     </div>
     <script src="script.js"></script>
