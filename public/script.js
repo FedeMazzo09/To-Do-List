@@ -17,7 +17,8 @@ async function fetchTodos() {
       li.innerHTML = `
             <input type="checkbox" ${todo.completed ? "checked" : ""} onchange="toggleTodo(${todo.id}, this.checked)">
             <input type="text" value="${todo.task}" disabled>
-            <span>${todo.created_at}</span>
+            <span>Creato: ${todo.created_at}</span>
+            <span>Modificato: ${todo.updated_at || "mai"}</span>
             <button onclick="editTodo(${todo.id})">Edit</button>
             <button onclick="deleteTodo(${todo.id})">Delete</button>
             
