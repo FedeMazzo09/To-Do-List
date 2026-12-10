@@ -24,9 +24,9 @@
     text-decoration: line-through;
 }
 .todo-item input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    margin-right: 10px;
+    width: 40px;
+    height: 40px;
+    margin-right: 50px;
 }
 .todo-item button {
     margin-left: 10px;
