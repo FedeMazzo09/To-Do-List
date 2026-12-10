@@ -2,6 +2,15 @@ import { Hono } from "hono";
 
 const app = new Hono();
 
+const categories = [
+  "Lavoro / Studio",
+  "Casa / Commissioni",
+  "Finanze / Burocrazia",
+  "Salute / Benessere",
+  "Personale / Tempo libero",
+  "In attesa",
+];
+
 // 1. READ: legge tutti i task
 app.get("/todos", async (c) => {
   const { results } = await c.env.DB
@@ -16,9 +25,10 @@ app.post("/todos", async (c) => {
   if (!body.task) {
     return c.json({ error: "Il testo del task è obbligatorio" }, 400);
   }
+  const category = categories.includes(body.category) ? body.category : "In attesa";
   await c.env.DB
-    .prepare("INSERT INTO todos (task) VALUES (?)")
-    .bind(body.task)
+    .prepare("INSERT INTO todos (task, category) VALUES (?, ?)")
+    .bind(body.task, category)
     .run();
   return c.json({ message: "Task aggiunto" }, 201);
 });
@@ -27,9 +37,13 @@ app.post("/todos", async (c) => {
 app.put("/todos/:id", async (c) => {
   const id = c.req.param("id");
   const body = await c.req.json();
+  if (!body.task) {
+    return c.json({ error: "Il testo del task è obbligatorio" }, 400);
+  }
+  const category = categories.includes(body.category) ? body.category : "In attesa";
   await c.env.DB
-    .prepare("UPDATE todos SET task = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
-    .bind(body.task, id)
+    .prepare("UPDATE todos SET task = ?, category = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
+    .bind(body.task, category, id)
     .run();
   return c.json({ message: "Task aggiornato" });
 });

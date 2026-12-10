@@ -11,6 +11,14 @@
         <h1>To-Do List</h1>
         <form id="todoForm">
             <input type="text" id="todoInput" placeholder="Enter a new task" required>
+            <select id="todoCategory" aria-label="Categoria">
+                <option value="Lavoro / Studio">Lavoro / Studio</option>
+                <option value="Casa / Commissioni">Casa / Commissioni</option>
+                <option value="Finanze / Burocrazia">Finanze / Burocrazia</option>
+                <option value="Salute / Benessere">Salute / Benessere</option>
+                <option value="Personale / Tempo libero">Personale / Tempo libero</option>
+                <option value="In attesa">In attesa</option>
+            </select>
             <button type="submit">Add</button>
         </form>
         <ul id="todoList" class="todo-list"></ul>
