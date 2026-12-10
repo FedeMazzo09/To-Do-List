@@ -44,6 +44,7 @@ body {
     padding: 5px;
     font-size: 16px;
     box-sizing: border-box;
+    width: 800px;
 }
 .todo-item.completed input[type="text"] {
     color: #888;
