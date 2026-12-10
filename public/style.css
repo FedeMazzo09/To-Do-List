@@ -18,6 +18,7 @@
 .todo-item input[type="text"] {
     width: 60%;
     padding: 5px;
+    font-size: 16px;
 }
 .todo-item.completed input[type="text"] {
     color: #888;
@@ -33,4 +34,7 @@
     width: 80px;
     line-height: 40px;
     font-size: 16px;
+} 
+.todo-item span {
+    align-self: center;
 } 
