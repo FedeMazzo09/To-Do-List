@@ -11,6 +11,7 @@ body {
     gap: 10px;
     justify-content: center;
     margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
 }
 #todoInput,
 #todoCategory {
@@ -23,6 +24,7 @@ body {
     justify-content: center;
     gap: 10px;
     margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
 }
 #categoryFilter {
     padding: 8px;
