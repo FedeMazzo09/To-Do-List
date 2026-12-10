@@ -23,6 +23,10 @@
     color: #888;
     text-decoration: line-through;
 }
+.todo-item.completed input[type="checkbox"] {
+    size: 20px;
+    margin-right: 10px;
+}
 .todo-item button {
     margin-left: 10px;
 } 
